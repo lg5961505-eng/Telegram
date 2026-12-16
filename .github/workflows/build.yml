@@ -6,16 +6,25 @@ jobs:
     steps:
       - name: Clone Telegram
         run: git clone --depth 1 --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git project
+
+      - name: Apply custom BuildVars
+        run: |
+          F=project/TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java
+          sed -i 's/public static final int APP_ID = 4;/public static final int APP_ID = 39750808;/' "$F"
+          sed -i 's/public static final String APP_HASH = ".*";/public static final String APP_HASH = "";/' "$F"
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - name: Build APK
         working-directory: ./project
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
