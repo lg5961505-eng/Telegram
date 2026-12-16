@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clone Telegram
-        run: git clone --depth 1 https://github.com/DrKLO/Telegram.git project
+        run: git clone --depth 1 --recursive --shallow-submodules https://github.com/DrKLO/Telegram.git project
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
